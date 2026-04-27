@@ -1,0 +1,50 @@
+:root {
+  --bg: #070b1a;
+  --panel: #11182b;
+  --primary: #4f7dff;
+}
+
+body {
+  background: radial-gradient(circle at top, #19264a, var(--bg));
+  font-family: 'Inter', sans-serif;
+  color: #f8faff;
+  min-height: 100vh;
+}
+
+.glass-nav {
+  background: rgba(9, 14, 28, 0.72);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.card {
+  background: linear-gradient(170deg, rgba(20, 30, 55, 0.85), rgba(12, 18, 34, 0.95));
+  color: #eef3ff;
+}
+
+.form-control,
+.form-select {
+  background: #0e1730;
+  border: 1px solid #304675;
+  color: #f7f9ff;
+}
+
+.form-control::file-selector-button {
+  background: #1f3569;
+  color: #fff;
+  border: 0;
+  margin-right: 1rem;
+}
+
+.nav-pills .nav-link {
+  color: #b8c6ff;
+}
+
+.nav-pills .nav-link.active {
+  background-color: var(--primary);
+}
+
+.btn-primary {
+  background: var(--primary);
+  border: none;
+}

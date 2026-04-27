@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero mb-4">
+  <h1 class="display-5 fw-bold mb-3">Enterprise-grade PDF Editor Workflow</h1>
+  <p class="lead text-secondary">
+    Merge, split, rotate, watermark, secure, and enrich PDF files with a polished, production-ready interface.
+  </p>
+</section>
+
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="card shadow-lg border-0 rounded-4 p-3">
+      <ul class="nav nav-pills mb-3" role="tablist">
+        <li class="nav-item"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#merge">Merge</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#split">Split</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#rotate">Rotate</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#watermark">Watermark</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#metadata">Metadata</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#security">Security</button></li>
+      </ul>
+
+      <div class="tab-content">
+        <div class="tab-pane fade show active" id="merge">
+          <form action="/api/merge" method="post" enctype="multipart/form-data">
+            <label class="form-label">Upload 2+ PDF files</label>
+            <input class="form-control" name="files" type="file" accept="application/pdf" multiple required>
+            <button class="btn btn-primary mt-3">Merge & Download</button>
+          </form>
+        </div>
+
+        <div class="tab-pane fade" id="split">
+          <form action="/api/split" method="post" enctype="multipart/form-data">
+            <input class="form-control mb-2" name="file" type="file" accept="application/pdf" required>
+            <div class="row g-2">
+              <div class="col"><input class="form-control" type="number" name="start_page" placeholder="Start page" min="1" required></div>
+              <div class="col"><input class="form-control" type="number" name="end_page" placeholder="End page" min="1" required></div>
+            </div>
+            <button class="btn btn-primary mt-3">Split & Download</button>
+          </form>
+        </div>
+
+        <div class="tab-pane fade" id="rotate">
+          <form action="/api/rotate" method="post" enctype="multipart/form-data">
+            <input class="form-control mb-2" name="file" type="file" accept="application/pdf" required>
+            <div class="row g-2">
+              <div class="col"><input class="form-control" type="number" name="page_number" placeholder="Page number" min="1" required></div>
+              <div class="col">
+                <select class="form-select" name="angle">
+                  <option value="90">90°</option>
+                  <option value="180">180°</option>
+                  <option value="270">270°</option>
+                </select>
+              </div>
+            </div>
+            <button class="btn btn-primary mt-3">Rotate & Download</button>
+          </form>
+        </div>
+
+        <div class="tab-pane fade" id="watermark">
+          <form action="/api/watermark" method="post" enctype="multipart/form-data">
+            <label class="form-label">Target PDF</label>
+            <input class="form-control mb-2" name="file" type="file" accept="application/pdf" required>
+            <label class="form-label">Watermark PDF (first page used)</label>
+            <input class="form-control" name="watermark" type="file" accept="application/pdf" required>
+            <button class="btn btn-primary mt-3">Apply & Download</button>
+          </form>
+        </div>
+
+        <div class="tab-pane fade" id="metadata">
+          <form action="/api/metadata" method="post" enctype="multipart/form-data">
+            <input class="form-control mb-2" name="file" type="file" accept="application/pdf" required>
+            <input class="form-control mb-2" name="title" type="text" placeholder="Document title">
+            <input class="form-control" name="author" type="text" placeholder="Author name">
+            <button class="btn btn-primary mt-3">Update & Download</button>
+          </form>
+        </div>
+
+        <div class="tab-pane fade" id="security">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <form action="/api/encrypt" method="post" enctype="multipart/form-data">
+                <h6>Encrypt</h6>
+                <input class="form-control mb-2" name="file" type="file" accept="application/pdf" required>
+                <input class="form-control" name="password" type="password" placeholder="Password" required>
+                <button class="btn btn-primary mt-3">Encrypt & Download</button>
+              </form>
+            </div>
+            <div class="col-md-6">
+              <form action="/api/decrypt" method="post" enctype="multipart/form-data">
+                <h6>Decrypt</h6>
+                <input class="form-control mb-2" name="file" type="file" accept="application/pdf" required>
+                <input class="form-control" name="password" type="password" placeholder="Password" required>
+                <button class="btn btn-outline-primary mt-3">Decrypt & Download</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card shadow-sm border-0 rounded-4 p-4 h-100">
+      <h5 class="fw-bold">Production Features</h5>
+      <ul class="mt-3 text-secondary small">
+        <li>FastAPI API layer with structured endpoints.</li>
+        <li>Strict PDF MIME validation for uploads.</li>
+        <li>Modular service architecture for maintainability.</li>
+        <li>Health endpoint for monitoring and orchestration.</li>
+        <li>Ready to containerize and deploy.</li>
+      </ul>
+      <div class="alert alert-info small mt-3 mb-0">
+        Tip: Put this behind Nginx, enable object storage for files, and add user auth for multi-tenant production deployment.
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
